@@ -1,3 +1,0 @@
-[submodule "port"]
-	path = port
-	url = https://github.com/GuEe-GUI/Qt-for-RT-Thread.git

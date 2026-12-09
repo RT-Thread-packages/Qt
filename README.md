@@ -3,12 +3,8 @@
 This repository is the RT-Thread kernel-mode package wrapper for Qt. The
 actual port, patch series, examples and integration implementation are
 maintained in
-[GuEe-GUI/Qt-for-RT-Thread](https://github.com/GuEe-GUI/Qt-for-RT-Thread)
-and referenced here as the `port` Git submodule.
-
-RT-Smart userspace support is intentionally not exposed by this package. It
-will use the same upstream port repository through a separate RT-Smart
-userapps package.
+[GuEe-GUI/Qt-for-RT-Thread](https://github.com/GuEe-GUI/Qt-for-RT-Thread).
+Its tested contents are vendored under `port/` for online-package delivery.
 
 ## Layout
 
@@ -16,7 +12,7 @@ userapps package.
 Qt/
 ├── Kconfig       kernel package configuration proxy
 ├── SConscript    kernel SCons integration proxy
-└── port/         pinned Qt-for-RT-Thread upstream submodule
+└── port/         vendored, tested Qt-for-RT-Thread snapshot
 ```
 
 The package entry delegates to:
@@ -26,22 +22,9 @@ port/integrations/kernel/Kconfig
 port/integrations/kernel/SConscript
 ```
 
-Clone this repository with its submodule:
-
-```bash
-git clone --recursive https://github.com/GuEe-GUI/Qt.git
-```
-
-For an existing checkout, initialize or synchronize it explicitly:
-
-```bash
-git submodule update --init --recursive
-```
-
-The RT-Thread package delivery path must preserve this submodule. Before an
-online-package release, verify that its package manager checkout initializes
-submodules; otherwise the `port/` source needs to be vendored or fetched by a
-supported package-source mechanism.
+No Git submodule is required when the package manager downloads this
+repository. This is deliberate: the RT-Thread package index and mirrors only
+fetch the package repository itself.
 
 ## Kernel-mode use
 
@@ -67,6 +50,7 @@ QtCore-only applications do not require fonts.
 ## Updating the port revision
 
 Make and test port changes in `Qt-for-RT-Thread` first. Commit the resulting
-patches, SDK assembly updates, and examples there; then update only this
-repository's pinned `port` revision. Keeping that order makes each package
-revision reproducible.
+patches, SDK assembly updates, and examples there; then vendor the same
+reviewed tree into this repository's `port/` directory. Keeping that order
+makes each package revision reproducible while retaining compatibility with
+the online package manager.
